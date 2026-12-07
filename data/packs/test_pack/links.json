@@ -1,0 +1,34 @@
+{
+	"pack_id": "tdq_test_base",
+	"schema_version": "1.0.0",
+	"links": [
+		{
+			"link_id": "link_open_arch",
+			"title": "Открытая арка",
+			"passable": true,
+			"move_cost": 1,
+			"blocks_line_of_sight": false
+		},
+		{
+			"link_id": "link_wooden_door",
+			"title": "Деревянная дверь",
+			"passable": true,
+			"move_cost": 1,
+			"blocks_line_of_sight": true
+		},
+		{
+			"link_id": "link_rubble_gap",
+			"title": "Узкий пролом",
+			"passable": true,
+			"move_cost": 2,
+			"blocks_line_of_sight": true
+		},
+		{
+			"link_id": "link_solid_wall",
+			"title": "Глухая стена",
+			"passable": false,
+			"move_cost": 999,
+			"blocks_line_of_sight": true
+		}
+	]
+}

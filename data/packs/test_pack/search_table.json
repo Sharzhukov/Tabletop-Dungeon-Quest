@@ -1,0 +1,48 @@
+{
+	"pack_id": "tdq_test_base",
+	"schema_version": "1.0.0",
+	"die_sides": 6,
+	"search_cost_move_points": 1,
+	"ranges": [
+		{
+			"min_roll": -99,
+			"max_roll": 2,
+			"outcome_id": "ambush_damage",
+			"title": "Ловушка в тайнике",
+			"description": "Вы задели ржавую пружину: потеря 1 ОЗ.",
+			"health_delta": -1,
+			"gold_delta": 0,
+			"draw_deck": ""
+		},
+		{
+			"min_roll": 3,
+			"max_roll": 4,
+			"outcome_id": "coin_pouch",
+			"title": "Кошель монет",
+			"description": "Среди пыли нашлись золотые монеты (+200 золота).",
+			"health_delta": 0,
+			"gold_delta": 200,
+			"draw_deck": ""
+		},
+		{
+			"min_roll": 5,
+			"max_roll": 5,
+			"outcome_id": "tactic_scroll",
+			"title": "Полезная находка",
+			"description": "Вы находите тактический свиток (+1 карта тактики).",
+			"health_delta": 0,
+			"gold_delta": 0,
+			"draw_deck": "tactic"
+		},
+		{
+			"min_roll": 6,
+			"max_roll": 99,
+			"outcome_id": "hidden_treasure",
+			"title": "Тайный сундук!",
+			"description": "Отличный обыск: вы добываете ценный трофей (+1 карта трофея) и +100 золота!",
+			"health_delta": 0,
+			"gold_delta": 100,
+			"draw_deck": "loot"
+		}
+	]
+}

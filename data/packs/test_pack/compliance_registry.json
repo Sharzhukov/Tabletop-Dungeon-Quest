@@ -1,0 +1,18 @@
+{
+	"pack_id": "tdq_test_base",
+	"catalog_status": "test",
+	"entries": [
+		{"definition_id": "card_scout_candle", "kind": "card", "copies": 2, "window": "TURN_MAIN", "status": "verified_test_stub", "test_case": "test_scout_candle_no_leak"},
+		{"definition_id": "card_lining_patch", "kind": "card", "copies": 3, "window": "COMBAT_REACTION", "status": "verified_test_stub", "test_case": "test_combat_reaction_and_expiry"},
+		{"definition_id": "card_rust_powder", "kind": "card", "copies": 3, "window": "COMBAT_REACTION", "status": "verified_test_stub", "test_case": "test_combat_reaction_and_expiry"},
+		{"definition_id": "card_oak_buckler", "kind": "card", "copies": 2, "window": "EQUIP_MAIN", "status": "verified_test_stub", "test_case": "test_permanent_vs_temp_modifier"},
+		{"definition_id": "card_clockwork_beetle", "kind": "card", "copies": 2, "window": "ENCOUNTER_SPAWN", "status": "verified_test_stub", "test_case": "test_combat_reaction_and_expiry"},
+		{"definition_id": "card_iron_warden", "kind": "card", "copies": 1, "window": "BOSS_ENCOUNTER", "status": "verified_test_stub", "test_case": "test_pack_structure"},
+		{"definition_id": "tile_entrance_hall", "kind": "entrance", "copies": 1, "window": "STATIC", "status": "verified_test_stub", "test_case": "test_entrance_immovable"},
+		{"definition_id": "tile_room_01", "kind": "room_dual_sided", "copies": 1, "window": "WHILE_IN_ROOM", "status": "verified_test_stub", "test_case": "test_room_leave_expiry"},
+		{"definition_id": "tile_room_02", "kind": "room_dual_sided", "copies": 1, "window": "WHILE_IN_ROOM", "status": "verified_test_stub", "test_case": "test_pack_structure"},
+		{"definition_id": "tile_room_03", "kind": "room_dual_sided", "copies": 1, "window": "WHILE_IN_ROOM", "status": "verified_test_stub", "test_case": "test_pack_structure"},
+		{"definition_id": "tile_room_04", "kind": "room_dual_sided", "copies": 1, "window": "WHILE_IN_ROOM", "status": "verified_test_stub", "test_case": "test_pack_structure"},
+		{"definition_id": "tile_room_05", "kind": "room_dual_sided", "copies": 1, "window": "WHILE_IN_ROOM", "status": "verified_test_stub", "test_case": "test_pack_structure"}
+	]
+}

@@ -1,0 +1,38 @@
+name: "🐞 Сообщить об ошибке (Bug Report)"
+description: "Отчёт об ошибке правил ядра, 3D-стола, интерфейса или подключения к VPS"
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Подсистема"
+      options:
+        - "Rules Core (правила, бой, окна реакций, обыск, фаза монстров)"
+        - "3D Board & Graphics (тайлы, вращение комнаты, миниатюры, камера)"
+        - "UI / 2K / Settings / Audio (вёрстка, карточки, звук, разрешение)"
+        - "Online VPS / ENet UDP (подключение по порту, реконнект, лобби)"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: "Окружение (ОС, разрешение экрана, версия игры)"
+      placeholder: "macOS 15 / Ubuntu 24.04 VPS, 2560x1440, v0.2.0-prerelease"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Шаги воспроизведения"
+      placeholder: |
+        1. Запустить стол...
+        2. Открыть комнату на Восток...
+        3. Разыграть карту...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Ожидаемое поведение"
+    validations:
+      required: true

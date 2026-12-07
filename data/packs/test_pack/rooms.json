@@ -1,0 +1,170 @@
+{
+	"pack_id": "tdq_test_base",
+	"schema_version": "1.0.0",
+	"entrance": {
+		"tile_id": "tile_entrance_hall",
+		"is_entrance": true,
+		"immovable": true,
+		"unflippable": true,
+		"title": "Каменный вестибюль (Вход)",
+		"exits": {
+			"N": "link_open_arch",
+			"E": "link_open_arch",
+			"S": "link_open_arch",
+			"W": "link_open_arch"
+		},
+		"rules_text": "Стартовая клетка (0, 0). Нельзя сдвинуть или перевернуть."
+	},
+	"room_tiles": [
+		{
+			"tile_id": "tile_room_01",
+			"copies": 1,
+			"side_a": {
+				"face_id": "tile_room_01_a",
+				"title": "Тесный коридор",
+				"rules_text": "Уменьшает проверочное значение поиска на 1, пока персонаж находится здесь.",
+				"search_modifier": -1,
+				"combat_modifier": 0,
+				"arrows": {"red": "N", "green": "S", "blue": "E"},
+				"default_links": {"N": "link_open_arch", "E": "link_wooden_door", "S": "link_open_arch", "W": "link_solid_wall"},
+				"effect": {
+					"window": "WHILE_IN_ROOM",
+					"stat": "search_roll",
+					"delta": -1,
+					"duration": "UNTIL_LEAVE_ROOM"
+				}
+			},
+			"side_b": {
+				"face_id": "tile_room_01_b",
+				"title": "Обвалившийся свод",
+				"rules_text": "Штраф -1 к броску побега из этой комнаты.",
+				"search_modifier": 0,
+				"combat_modifier": 0,
+				"arrows": {"red": "S", "green": "N", "blue": "E"},
+				"default_links": {"N": "link_open_arch", "E": "link_rubble_gap", "S": "link_open_arch", "W": "link_solid_wall"},
+				"effect": {
+					"window": "WHILE_IN_ROOM",
+					"stat": "run_away_roll",
+					"delta": -1,
+					"duration": "UNTIL_LEAVE_ROOM"
+				}
+			}
+		},
+		{
+			"tile_id": "tile_room_02",
+			"copies": 1,
+			"side_a": {
+				"face_id": "tile_room_02_a",
+				"title": "Оружейная стойка",
+				"rules_text": "Активный боец получает +1 к силе в бою внутри комнаты.",
+				"search_modifier": 0,
+				"combat_modifier": 1,
+				"arrows": {"red": "E", "green": "W", "blue": "S"},
+				"default_links": {"N": "link_wooden_door", "E": "link_open_arch", "S": "link_wooden_door", "W": "link_open_arch"},
+				"effect": {
+					"window": "WHILE_IN_ROOM",
+					"stat": "combat_power",
+					"delta": 1,
+					"duration": "UNTIL_LEAVE_ROOM"
+				}
+			},
+			"side_b": {
+				"face_id": "tile_room_02_b",
+				"title": "Ржавый склад",
+				"rules_text": "Обычная комната без модификаторов.",
+				"search_modifier": 0,
+				"combat_modifier": 0,
+				"arrows": {"red": "W", "green": "E", "blue": "N"},
+				"default_links": {"N": "link_wooden_door", "E": "link_open_arch", "S": "link_wooden_door", "W": "link_open_arch"},
+				"effect": null
+			}
+		},
+		{
+			"tile_id": "tile_room_03",
+			"copies": 1,
+			"side_a": {
+				"face_id": "tile_room_03_a",
+				"title": "Читальный альков",
+				"rules_text": "Добавляет +1 к броску поиска в этой комнате.",
+				"search_modifier": 1,
+				"combat_modifier": 0,
+				"arrows": {"red": "N", "green": "E", "blue": "W"},
+				"default_links": {"N": "link_open_arch", "E": "link_open_arch", "S": "link_solid_wall", "W": "link_wooden_door"},
+				"effect": {
+					"window": "WHILE_IN_ROOM",
+					"stat": "search_roll",
+					"delta": 1,
+					"duration": "UNTIL_LEAVE_ROOM"
+				}
+			},
+			"side_b": {
+				"face_id": "tile_room_03_b",
+				"title": "Пыльный архив",
+				"rules_text": "Обычная комната.",
+				"search_modifier": 0,
+				"combat_modifier": 0,
+				"arrows": {"red": "E", "green": "W", "blue": "N"},
+				"default_links": {"N": "link_open_arch", "E": "link_open_arch", "S": "link_solid_wall", "W": "link_wooden_door"},
+				"effect": null
+			}
+		},
+		{
+			"tile_id": "tile_room_04",
+			"copies": 1,
+			"side_a": {
+				"face_id": "tile_room_04_a",
+				"title": "Фонтан со светляками",
+				"rules_text": "Спокойный зал с четырьмя выходами.",
+				"search_modifier": 0,
+				"combat_modifier": 0,
+				"arrows": {"red": "S", "green": "E", "blue": "W"},
+				"default_links": {"N": "link_open_arch", "E": "link_open_arch", "S": "link_open_arch", "W": "link_open_arch"},
+				"effect": null
+			},
+			"side_b": {
+				"face_id": "tile_room_04_b",
+				"title": "Высохший бассейн",
+				"rules_text": "Существа в этой комнате получают +1 к силе.",
+				"search_modifier": 0,
+				"combat_modifier": -1,
+				"arrows": {"red": "N", "green": "W", "blue": "E"},
+				"default_links": {"N": "link_open_arch", "E": "link_open_arch", "S": "link_open_arch", "W": "link_open_arch"},
+				"effect": {
+					"window": "WHILE_IN_ROOM",
+					"stat": "creature_power",
+					"delta": 1,
+					"duration": "UNTIL_LEAVE_ROOM"
+				}
+			}
+		},
+		{
+			"tile_id": "tile_room_05",
+			"copies": 1,
+			"side_a": {
+				"face_id": "tile_room_05_a",
+				"title": "Караульная развилка",
+				"rules_text": "Узловой перекрёсток с тяжёлыми дверьми.",
+				"search_modifier": 0,
+				"combat_modifier": 0,
+				"arrows": {"red": "W", "green": "S", "blue": "N"},
+				"default_links": {"N": "link_wooden_door", "E": "link_rubble_gap", "S": "link_open_arch", "W": "link_wooden_door"},
+				"effect": null
+			},
+			"side_b": {
+				"face_id": "tile_room_05_b",
+				"title": "Запертый пост",
+				"rules_text": "Штраф -1 к поиску.",
+				"search_modifier": -1,
+				"combat_modifier": 0,
+				"arrows": {"red": "E", "green": "N", "blue": "S"},
+				"default_links": {"N": "link_wooden_door", "E": "link_rubble_gap", "S": "link_open_arch", "W": "link_wooden_door"},
+				"effect": {
+					"window": "WHILE_IN_ROOM",
+					"stat": "search_roll",
+					"delta": -1,
+					"duration": "UNTIL_LEAVE_ROOM"
+				}
+			}
+		}
+	]
+}

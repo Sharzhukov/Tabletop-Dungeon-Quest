@@ -1,0 +1,29 @@
+# Ensure consistent LF line endings across macOS, Linux VPS, and Windows
+* text=auto eol=lf
+
+# Godot text resources & scripts
+*.gd text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.godot text eol=lf
+*.gdshader text eol=lf
+*.cfg text eol=lf
+*.import text eol=lf
+
+# Data & Documentation
+*.json text eol=lf
+*.md text eol=lf
+*.svg text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ogg binary
+*.wav binary
+*.ttf binary
+*.otf binary
+*.pck binary

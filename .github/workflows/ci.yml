@@ -1,0 +1,119 @@
+name: Godot CI and releases
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: '4.7.2'
+  GODOT_EDITOR_SHA256: cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4
+  GODOT_TEMPLATES_SHA256: f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011
+
+jobs:
+  test:
+    name: Headless tests and server
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Install verified Godot editor
+        run: |
+          bash .github/scripts/install-godot.sh
+          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
+
+      - name: Import project
+        run: |
+          godot --headless --path . --import 2>&1 | tee "$RUNNER_TEMP/import.log"
+          ! grep -E '(^|[[:space:]])(SCRIPT )?ERROR:' "$RUNNER_TEMP/import.log"
+
+      - name: Run rules and content tests
+        run: |
+          godot --headless --path . --script res://tests/run_headless_tests.gd 2>&1 | tee "$RUNNER_TEMP/tests.log"
+          ! grep -E '(^|[[:space:]])(SCRIPT )?ERROR:' "$RUNNER_TEMP/tests.log"
+
+      - name: Start dedicated server
+        run: |
+          export TDQ_ROOM_CODE="TDQ-$(openssl rand -hex 12)"
+          godot --headless --path . --quit-after 2 -- --server --port=24799 2>&1 | tee "$RUNNER_TEMP/server.log"
+          grep -F 'VPS Dedicated Server Ready' "$RUNNER_TEMP/server.log"
+          ! grep -E '(^|[[:space:]])(SCRIPT )?ERROR:' "$RUNNER_TEMP/server.log"
+
+  build:
+    name: Export Linux and Windows
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Install verified Godot editor and templates
+        run: |
+          bash .github/scripts/install-godot.sh --templates
+          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
+
+      - name: Build archives and smoke-test Linux export
+        run: |
+          godot --headless --path . --import
+          mkdir -p build/linux build/windows dist
+          godot --headless --path . --export-release "Linux x86_64" "$PWD/build/linux/TabletopDungeonQuest.x86_64"
+          godot --headless --path . --export-release "Windows x86_64" "$PWD/build/windows/TabletopDungeonQuest.exe"
+          test -s build/windows/TabletopDungeonQuest.exe
+          test -s build/windows/TabletopDungeonQuest.pck
+          cp LICENSE build/linux/
+          cp LICENSE build/windows/
+          export TDQ_ROOM_CODE="TDQ-$(openssl rand -hex 12)"
+          ./build/linux/TabletopDungeonQuest.x86_64 --headless --quit-after 2 -- --server --port=24799 2>&1 | tee "$RUNNER_TEMP/export.log"
+          grep -F 'VPS Dedicated Server Ready' "$RUNNER_TEMP/export.log"
+          if grep -E '(^|[[:space:]])(SCRIPT )?ERROR:' "$RUNNER_TEMP/export.log"; then exit 1; fi
+          tar -C build/linux -czf dist/Tabletop-Dungeon-Quest-linux-x86_64.tar.gz .
+          (cd build/windows && zip -q ../../dist/Tabletop-Dungeon-Quest-windows-x86_64.zip *)
+          (cd dist && sha256sum *.tar.gz *.zip > SHA256SUMS.txt)
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: tdq-packages
+          path: dist/
+          if-no-files-found: error
+
+  release:
+    name: Publish tagged GitHub release
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_TAG: ${{ github.ref_name }}
+      RUN_ID: ${{ github.run_id }}
+    steps:
+      - name: Download and publish build artifacts
+        run: |
+          mkdir dist
+          gh run download "$RUN_ID" --name tdq-packages --dir dist
+          (cd dist && sha256sum --check SHA256SUMS.txt)
+          options=(--verify-tag --generate-notes)
+          if [[ "$RELEASE_TAG" == *-* ]]; then
+            options+=(--prerelease)
+          fi
+          gh release create "$RELEASE_TAG" "${options[@]}" dist/*

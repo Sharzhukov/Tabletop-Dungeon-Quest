@@ -1,0 +1,79 @@
+# ==========================================================
+# Godot 4.x Engine & Export Ignores
+# ==========================================================
+.godot/
+.import/
+export.cfg
+*.translation
+
+# Exported Builds & Packages
+build/
+builds/
+dist/
+exports/
+*.pck
+*.apk
+*.aab
+*.ipa
+*.dmg
+*.exe
+*.msi
+*.x86_64
+*.arm64
+
+# Godot .NET / Mono (if ever enabled)
+.mono/
+data_*/
+mono_crash.*.json
+
+# Runtime User Saves, Tokens & Logs (never commit private host saves or tokens!)
+*.save
+host_last_match_save.json
+player_reconnect_token.txt
+guest_profile.json
+user_settings.json
+logs/
+*.log
+
+# ==========================================================
+# C++ / GDExtension / CMake (if native extensions are added)
+# ==========================================================
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+Makefile
+cmake_install.cmake
+compile_commands.json
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.a
+*.lib
+
+# ==========================================================
+# OS, Editor & IDE Files
+# ==========================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.env
+.env.*
+
+# Private keys and Godot export credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+export_credentials.cfg

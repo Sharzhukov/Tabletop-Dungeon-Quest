@@ -1,0 +1,19 @@
+{
+	"pack_id": "tdq_test_base",
+	"pack_name": "Tabletop Dungeon Quest — Авторский тестовый набор",
+	"schema_version": "1.0.0",
+	"pack_version": "0.2.0-prerelease",
+	"catalog_status": "test",
+	"is_fictional_test_content": true,
+	"allows_exact_rules_mode": false,
+	"supported_seats_min": 2,
+	"supported_seats_max": 4,
+	"reserved_seats_capacity": 6,
+	"language": "ru",
+	"rights_notice": "Вымышленный авторский набор заглушек для разработки ядра и интерфейса. Не содержит оригинальных текстов, иллюстраций, названий или сканов коммерческих настольных игр.",
+	"cards_file": "res://data/packs/test_pack/cards.json",
+	"rooms_file": "res://data/packs/test_pack/rooms.json",
+	"links_file": "res://data/packs/test_pack/links.json",
+	"search_table_file": "res://data/packs/test_pack/search_table.json",
+	"registry_file": "res://data/packs/test_pack/compliance_registry.json"
+}

@@ -1,0 +1,253 @@
+{
+	"pack_id": "tdq_test_base",
+	"schema_version": "1.0.0",
+	"cards": [
+		{
+			"card_id": "card_scout_candle",
+			"deck": "tactic",
+			"kind": "consumable",
+			"title": "Свеча обходчика",
+			"rules_text": "Показывает доступные проходы текущей комнаты без раскрытия скрытых тайлов и карт.",
+			"copies": 2,
+			"source": {
+				"edition": "fictional_test_v1",
+				"reference": "Addendum §4 demo_stub_1",
+				"is_fictional": true
+			},
+			"effect": {
+				"window": "TURN_MAIN",
+				"condition": {
+					"requires_alive": true,
+					"requires_active_turn": true,
+					"target_type": "current_room"
+				},
+				"cost": {
+					"discard_self": true,
+					"gold": 0,
+					"move_points": 0
+				},
+				"operations": [
+					{
+						"op": "INSPECT_AVAILABLE_EXITS",
+						"reveal_hidden_tiles": false
+					}
+				],
+				"duration": "INSTANT",
+				"visibility": {
+					"announcement": "PUBLIC",
+					"card_face": "PUBLIC_ON_RESOLVE",
+					"owner_log": "Вы осветили проходы комнаты (скрытые тайлы не раскрыты).",
+					"observer_log": "{actor} использует «Свечу обходчика» и осматривает проходы."
+				}
+			}
+		},
+		{
+			"card_id": "card_lining_patch",
+			"deck": "tactic",
+			"kind": "combat_trick",
+			"title": "Подкладка",
+			"rules_text": "Добавляет +3 к стороне игрока или существу до окончания текущего боя.",
+			"copies": 3,
+			"source": {
+				"edition": "fictional_test_v1",
+				"reference": "Addendum §4 demo_stub_3",
+				"is_fictional": true
+			},
+			"effect": {
+				"window": "COMBAT_REACTION",
+				"condition": {
+					"requires_alive": true,
+					"requires_active_combat": true,
+					"target_type": "combat_side"
+				},
+				"cost": {
+					"discard_self": true,
+					"gold": 0,
+					"move_points": 0
+				},
+				"operations": [
+					{
+						"op": "ADD_MODIFIER",
+						"stat": "combat_power",
+						"delta": 3
+					}
+				],
+				"duration": "UNTIL_END_OF_COMBAT",
+				"visibility": {
+					"announcement": "PUBLIC",
+					"card_face": "PUBLIC_ON_RESOLVE",
+					"owner_log": "Вы применили «Подкладку» (+3 к выбранной стороне до конца боя).",
+					"observer_log": "{actor} разыгрывает «Подкладку» (+3 до конца текущего боя)."
+				}
+			}
+		},
+		{
+			"card_id": "card_rust_powder",
+			"deck": "tactic",
+			"kind": "combat_trick",
+			"title": "Щепотка ржавчины",
+			"rules_text": "Уменьшает силу выбранной стороны в текущем бою на 2 до конца столкновения.",
+			"copies": 3,
+			"source": {
+				"edition": "fictional_test_v1",
+				"reference": "Addendum §4 reaction_counter_stub",
+				"is_fictional": true
+			},
+			"effect": {
+				"window": "COMBAT_REACTION",
+				"condition": {
+					"requires_alive": true,
+					"requires_active_combat": true,
+					"target_type": "combat_side"
+				},
+				"cost": {
+					"discard_self": true,
+					"gold": 0,
+					"move_points": 0
+				},
+				"operations": [
+					{
+						"op": "ADD_MODIFIER",
+						"stat": "combat_power",
+						"delta": -2
+					}
+				],
+				"duration": "UNTIL_END_OF_COMBAT",
+				"visibility": {
+					"announcement": "PUBLIC",
+					"card_face": "PUBLIC_ON_RESOLVE",
+					"owner_log": "Вы бросили «Щепотку ржавчины» (-2 к выбранной стороне до конца боя).",
+					"observer_log": "{actor} применяет «Щепотку ржавчины» (-2 до конца боя)."
+				}
+			}
+		},
+		{
+			"card_id": "card_oak_buckler",
+			"deck": "loot",
+			"kind": "equipment",
+			"slot": "hand_1",
+			"gold_value": 200,
+			"title": "Дубовый баклер",
+			"rules_text": "Пока экипирован, даёт постоянный бонус +2 к боевой силе.",
+			"copies": 2,
+			"source": {
+				"edition": "fictional_test_v1",
+				"reference": "Addendum §4 permanent_vs_temp_stub",
+				"is_fictional": true
+			},
+			"effect": {
+				"window": "EQUIP_MAIN",
+				"condition": {
+					"requires_alive": true,
+					"requires_active_turn": true,
+					"target_type": "self_slot"
+				},
+				"cost": {
+					"discard_self": false,
+					"gold": 0,
+					"move_points": 0
+				},
+				"operations": [
+					{
+						"op": "ADD_MODIFIER",
+						"stat": "combat_power",
+						"delta": 2
+					}
+				],
+				"duration": "WHILE_EQUIPPED",
+				"visibility": {
+					"announcement": "PUBLIC",
+					"card_face": "PUBLIC_ON_RESOLVE",
+					"owner_log": "Вы экипировали «Дубовый баклер» (+2 пока экипирован).",
+					"observer_log": "{actor} экипирует «Дубовый баклер» (+2)."
+				}
+			}
+		},
+		{
+			"card_id": "card_clockwork_beetle",
+			"deck": "encounter",
+			"kind": "creature",
+			"title": "Заводной жук",
+			"base_power": 4,
+			"reward_levels": 1,
+			"reward_loot": 1,
+			"fail_health_loss": 1,
+			"is_boss": false,
+			"rules_text": "Учебное существо (сила 4). Награда: +1 уровень, 1 трофей. При поражении: -1 здоровье.",
+			"copies": 2,
+			"source": {
+				"edition": "fictional_test_v1",
+				"reference": "Addendum §1 creature_stub_1",
+				"is_fictional": true
+			},
+			"effect": {
+				"window": "ENCOUNTER_SPAWN",
+				"condition": {
+					"requires_alive": false,
+					"target_type": "room"
+				},
+				"cost": {
+					"discard_self": false,
+					"gold": 0,
+					"move_points": 0
+				},
+				"operations": [
+					{
+						"op": "SPAWN_CREATURE_TOKEN",
+						"power": 4
+					}
+				],
+				"duration": "UNTIL_DEFEATED",
+				"visibility": {
+					"announcement": "PUBLIC",
+					"card_face": "PUBLIC_ON_RESOLVE",
+					"owner_log": "Появляется «Заводной жук» (сила 4).",
+					"observer_log": "В комнате появляется «Заводной жук» (сила 4)."
+				}
+			}
+		},
+		{
+			"card_id": "card_iron_warden",
+			"deck": "encounter",
+			"kind": "creature",
+			"title": "Чугунный страж врат",
+			"base_power": 12,
+			"reward_levels": 0,
+			"reward_loot": 0,
+			"fail_health_loss": 2,
+			"is_boss": true,
+			"rules_text": "Финальный страж у Входа (сила 12). Победа над ним на 10-м уровне завершает партию.",
+			"copies": 1,
+			"source": {
+				"edition": "fictional_test_v1",
+				"reference": "Spec §3 boss_stub",
+				"is_fictional": true
+			},
+			"effect": {
+				"window": "BOSS_ENCOUNTER",
+				"condition": {
+					"requires_alive": true,
+					"target_type": "entrance_room"
+				},
+				"cost": {
+					"discard_self": false,
+					"gold": 0,
+					"move_points": 0
+				},
+				"operations": [
+					{
+						"op": "SPAWN_CREATURE_TOKEN",
+						"power": 12
+					}
+				],
+				"duration": "UNTIL_DEFEATED",
+				"visibility": {
+					"announcement": "PUBLIC",
+					"card_face": "PUBLIC_ON_RESOLVE",
+					"owner_log": "Вы вступаете в бой с «Чугунным стражем врат»!",
+					"observer_log": "{actor} сражается с финальным боссом у Входа!"
+				}
+			}
+		}
+	]
+}
