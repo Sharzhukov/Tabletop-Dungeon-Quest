@@ -25,7 +25,7 @@ if [[ "${1:-}" == "--templates" ]]; then
   template_dir="${XDG_DATA_HOME:-$HOME/.local/share}/godot/export_templates/${GODOT_VERSION}.stable"
   mkdir -p "$template_dir"
   unzip -j -q "$download_dir/$templates" \
-    'templates/linux_release.x86_64' 'templates/windows_release_x86_64.exe' \
+    'templates/linux_release.x86_64' 'templates/windows_release_x86_64.exe' 'templates/macos.zip' \
     -d "$template_dir"
   chmod +x "$template_dir/linux_release.x86_64"
 fi
