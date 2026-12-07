@@ -53,8 +53,7 @@ jobs:
           ! grep -E '(^|[[:space:]])(SCRIPT )?ERROR:' "$RUNNER_TEMP/server.log"
 
   build:
-    name: Export Linux and Windows
-    if: github.event_name != 'pull_request'
+    name: Export Linux, Windows and macOS
     needs: test
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -74,6 +73,8 @@ jobs:
           mkdir -p build/linux build/windows dist
           godot --headless --path . --export-release "Linux x86_64" "$PWD/build/linux/TabletopDungeonQuest.x86_64"
           godot --headless --path . --export-release "Windows x86_64" "$PWD/build/windows/TabletopDungeonQuest.exe"
+          godot --headless --path . --export-release "macOS Universal" "$PWD/dist/Tabletop-Dungeon-Quest-macos-universal.zip"
+          unzip -tq dist/Tabletop-Dungeon-Quest-macos-universal.zip
           test -s build/windows/TabletopDungeonQuest.exe
           test -s build/windows/TabletopDungeonQuest.pck
           cp LICENSE build/linux/
@@ -92,10 +93,38 @@ jobs:
           path: dist/
           if-no-files-found: error
 
+  macos-smoke:
+    name: Smoke-test macOS export
+    needs: build
+    runs-on: macos-15
+    timeout-minutes: 10
+    permissions:
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.run_id }}
+    steps:
+      - name: Verify and start the packaged app
+        run: |
+          gh run download "$RUN_ID" --name tdq-packages --dir dist
+          (cd dist && shasum -a 256 --check SHA256SUMS.txt)
+          ditto -x -k dist/Tabletop-Dungeon-Quest-macos-universal.zip "$RUNNER_TEMP/tdq"
+          app="$(find "$RUNNER_TEMP/tdq" -maxdepth 1 -name '*.app' -type d -print -quit)"
+          test -n "$app"
+          exe="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")"
+          binary="$app/Contents/MacOS/$exe"
+          test -x "$binary"
+          lipo "$binary" -verify_arch arm64 x86_64
+          export TDQ_ROOM_CODE="TDQ-$(openssl rand -hex 12)"
+          "$binary" --headless --quit-after 2 -- --server --port=24799 2>&1 | tee "$RUNNER_TEMP/macos.log"
+          grep -F 'VPS Dedicated Server Ready' "$RUNNER_TEMP/macos.log"
+          if grep -E '(^|[[:space:]])(SCRIPT )?ERROR:' "$RUNNER_TEMP/macos.log"; then exit 1; fi
+
   release:
     name: Publish tagged GitHub release
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    needs: build
+    needs: macos-smoke
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:

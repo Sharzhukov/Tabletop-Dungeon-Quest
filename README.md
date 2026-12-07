@@ -91,6 +91,6 @@ godot --headless --path . --script res://tests/run_headless_tests.gd
 
 ## Сборки и релизы
 
-GitHub Actions запускает headless-тесты и проверяет запуск сервера на pull request и push в `main`. При push в `main` сборки Windows и Linux x86_64 вместе с контрольными суммами доступны в артефакте `tdq-packages`. Тег вида `v0.2.0-prerelease` запускает те же проверки и публикует архивы в GitHub Releases. Для Windows распакуйте архив и оставьте `.pck` рядом с `.exe`.
+GitHub Actions запускает headless-тесты и проверяет запуск сервера на pull request и push в `main`. Сборки Windows, Linux x86_64 и macOS Universal (Intel и Apple Silicon) вместе с контрольными суммами доступны в артефакте `tdq-packages`. CI проверяет запуск выделенного сервера из экспортированных пакетов Linux и macOS. Тег вида `v0.2.0-prerelease` запускает те же проверки и публикует архивы в GitHub Releases. Для Windows распакуйте архив и оставьте `.pck` рядом с `.exe`. Пакет macOS имеет локальную подпись (ad hoc), но не нотарифицирован Apple; при скачивании Gatekeeper может предупредить или заблокировать запуск.
 
 Сетевой режим предназначен для доверенной LAN или VPN. ENet передаёт данные без шифрования, включая код комнаты и токен переподключения. Для доступа снаружи используйте зашифрованную сеть. [Настройка сервера](docs/VPS_ONLINE_DEPLOYMENT.md)
